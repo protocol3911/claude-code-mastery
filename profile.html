@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>박정호 - 임상시험 관리자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #D97706;
+            white-space: nowrap;
+            animation: typing 2s steps(20, end) forwards;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in-up:nth-child(4) { animation-delay: 0.4s; }
+        .fade-in-up:nth-child(5) { animation-delay: 0.5s; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #D97706 0%, #EA580C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #D97706 0%, transparent 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+            border-left: 4px solid #D97706;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(217, 119, 6, 0.15);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            animation: slideIn 0.3s ease forwards;
+            z-index: 50;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            z-index: 40;
+            border-bottom: 1px solid rgba(209, 213, 219, 0.3);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            color: #374151;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #D97706;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #D97706;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #D97706;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation -->
+    <nav class="h-16 flex items-center px-6 md:px-12">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center font-bold text-white">JH</div>
+            <span class="text-xl font-bold text-black">박정호</span>
+        </div>
+        <div class="hidden md:flex ml-auto gap-8">
+            <a href="#about" class="nav-link text-gray-600 hover:text-amber-600">소개</a>
+            <a href="#experience" class="nav-link text-gray-600 hover:text-amber-600">경력</a>
+            <a href="#skills" class="nav-link text-gray-600 hover:text-amber-600">기술</a>
+            <a href="#contact" class="nav-link text-gray-600 hover:text-amber-600">연락처</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6 md:px-12 lg:px-24 min-h-screen flex items-center justify-center relative overflow-hidden bg-gray-50">
+        <!-- 배경 그라데이션 -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-4xl mx-auto text-center fade-in-up">
+            <h1 class="text-amber-600 text-5xl md:text-7xl font-bold mb-6">Jeongho Park</h1>
+            <h2 class="typing-animation text-2xl md:text-4xl text-amber-600 font-semibold mb-8">Study Start Up Manager</h2>
+            <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">주식 투자에 관심이 많은 평범한 직장인</p>
+            <a href="#contact" class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+                연락하기
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center text-amber-600">소개</h2>
+            <div class="bg-white rounded-lg p-8 md:p-12 card-hover shadow-md">
+                <p class="text-lg text-gray-700 leading-relaxed mb-8">
+                    4년 이상의 임상시험 관리 경험을 보유한 전문가입니다.
+                    ASTRAZENECA, ICON, LILLY KOREA, CELLTRION 등 글로벌 제약사 및 CRO에서
+                    IRB Submission, 계약 협상, 임상시험문서(TMF) 관리, GCP 준수, RA Submission 등
+                    다양한 업무를 수행해왔습니다.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-medium">IRB submission</span>
+                    <span class="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-medium">Contract</span>
+                    <span class="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-medium">TMF</span>
+                    <span class="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-medium">GCP</span>
+                    <span class="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-medium">RA submission</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-6 md:px-12 lg:px-24 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center text-amber-600">경력</h2>
+            <div class="space-y-8">
+                <!-- ASTRAZENECA -->
+                <div class="bg-white rounded-lg p-8 card-hover fade-in-up shadow-md border-l-4 border-amber-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-amber-600">ASTRAZENECA</h3>
+                            <p class="text-lg font-semibold text-amber-600">Study Start Up Manager</p>
+                        </div>
+                        <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-medium">재직중</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Apr. 2025 – Present</p>
+                    <ul class="text-gray-700 space-y-2 ml-4">
+                        <li>• Prepared and submitted required documents to Institution Review Board (IRB) to obtain approvals</li>
+                        <li>• Developed, QC and finalized Country and Site-specific Informed Consent Forms (ICFs)</li>
+                        <li>• Performed budget negotiation and contract with institutions</li>
+                        <li>• Uploaded, QC and finalized documents in eTMF (electronic Trial Master File)</li>
+                    </ul>
+                </div>
+
+                <!-- ICON -->
+                <div class="bg-white rounded-lg p-8 card-hover fade-in-up shadow-md border-l-4 border-gray-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-amber-600">ICON</h3>
+                            <p class="text-lg font-semibold text-gray-700">Site Management Associate II</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">May. 2024 – Mar. 2025</p>
+                    <ul class="text-gray-700 space-y-2 ml-4">
+                        <li>• Identified study sites by performing site feasibility and recruitment tasks</li>
+                        <li>• Completed essential document collection and review throughout the study lifecycle</li>
+                        <li>• Ensured timely and complete data entry by site with data review and query resolution</li>
+                        <li>• Conducted central monitoring visits including pre-study, initiation, and close-out visits</li>
+                    </ul>
+                </div>
+
+                <!-- LILLY KOREA -->
+                <div class="bg-white rounded-lg p-8 card-hover fade-in-up shadow-md border-l-4 border-gray-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-amber-600">LILLY KOREA</h3>
+                            <p class="text-lg font-semibold text-gray-700">Senior Trial Capabilities Associate</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Sep. 2021 – May. 2024</p>
+                    <ul class="text-gray-700 space-y-2 ml-4">
+                        <li>• Prepared and submitted required documents to Institution Review Board (IRB) and Regulatory Authority (RA) to obtain approvals</li>
+                        <li>• Developed, QC and finalized Country and Site-specific ICFs</li>
+                        <li>• Uploaded, QC and finalized documents in eTMF</li>
+                        <li>• Communicated with institutions to ensure completion of training and account setup</li>
+                    </ul>
+                </div>
+
+                <!-- CELLTRION -->
+                <div class="bg-white rounded-lg p-8 card-hover fade-in-up shadow-md border-l-4 border-gray-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-amber-600">CELLTRION</h3>
+                            <p class="text-lg font-semibold text-gray-700">Clinical Operations Associate</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Jul. 2019 – Apr. 2021</p>
+                    <ul class="text-gray-700 space-y-2 ml-4">
+                        <li>• Communicated with CRO to maintain quality of clinical trial documents and processes</li>
+                        <li>• Performed monitoring visit report review and risk-based monitoring activities</li>
+                        <li>• Uploaded, QC and finalized documents in eTMF</li>
+                        <li>• Visited institutions to boost subject enrollment and address site issues</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center text-amber-600">Skills</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 업무 도구 -->
+                <div class="bg-white rounded-lg p-8 card-hover shadow-md">
+                    <h3 class="text-2xl font-bold text-amber-600 mb-6 flex items-center gap-3">
+                        <span class="text-3xl">📊</span> 업무 도구
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            Microsoft Word
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            Microsoft Excel
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            Microsoft PowerPoint
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            Microsoft Outlook
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- AI 도구 -->
+                <div class="bg-white rounded-lg p-8 card-hover shadow-md">
+                    <h3 class="text-2xl font-bold text-amber-600 mb-6 flex items-center gap-3">
+                        <span class="text-3xl">🤖</span> AI 활용
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            Claude AI
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            ChatGPT
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            AI 도구 활용 능력
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                            문서 작성 및 분석
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 md:px-12 lg:px-24 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center text-amber-600">연락처</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 전화번호 -->
+                <div class="bg-white rounded-lg p-8 card-hover shadow-md">
+                    <h3 class="text-lg font-semibold text-amber-600 mb-4 flex items-center gap-2">
+                        <span class="text-2xl">📱</span> 전화
+                    </h3>
+                    <a href="tel:01028103911" class="text-2xl font-bold text-gray-900 hover:text-amber-600 transition-colors mb-4 block">
+                        010-2810-3911
+                    </a>
+                    <button onclick="copyToClipboard('010-2810-3911')" class="text-sm bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded transition-all duration-200">
+                        복사하기
+                    </button>
+                </div>
+
+                <!-- 이메일 -->
+                <div class="bg-white rounded-lg p-8 card-hover shadow-md">
+                    <h3 class="text-lg font-semibold text-amber-600 mb-4 flex items-center gap-2">
+                        <span class="text-2xl">📧</span> 이메일
+                    </h3>
+                    <a href="mailto:jeongho3911@naver.com" class="text-2xl font-bold text-gray-900 hover:text-amber-600 transition-colors mb-4 block break-all">
+                        jeongho3911@naver.com
+                    </a>
+                    <button onclick="copyToClipboard('jeongho3911@naver.com')" class="text-sm bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded transition-all duration-200">
+                        복사하기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-8 px-6 md:px-12 text-center text-gray-600 border-t border-gray-200">
+        <p>&copy; 2025 박정호. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 타이핑 애니메이션 초기화 (이미 CSS로 처리됨)
+
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 네비게이션 링크 활성화
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 클립보드 복사 함수
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.textContent = '복사되었습니다!';
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.remove();
+                }, 2000);
+            }).catch(err => {
+                alert('복사 실패: ' + err);
+            });
+        }
+
+        // 모바일 메뉴 토글 (필요시)
+        // 현재는 모바일에서 메뉴가 숨겨져 있음
+    </script>
+</body>
+</html>
